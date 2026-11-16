@@ -461,16 +461,27 @@ def create_rupturefarms_locations(world: NNTWorld) -> None:
         ]
     )
     
-    rFarmsZ2AccessMuds = get_location_names_with_ids(
-        [
-        "Rupture Farms Escape ~ Zulag 2 Access - Mudokon 1",
-        "Rupture Farms Escape ~ Zulag 2 Access - Mudokon 2",
-        "Rupture Farms Escape ~ Zulag 2 Access - Mudokon 3",
-        "Rupture Farms Escape ~ Zulag 2 Access - Mudokon 4",
-        "Rupture Farms Escape ~ Zulag 2 Access - Mudokon 5",
-        "Rupture Farms Escape ~ Zulag 2 Train Terminal Mudokon",
-        ]
-    )
+    if (world.options.genocide == 0):
+        rFarmsZ2AccessMuds = get_location_names_with_ids(
+            [
+            "Rupture Farms Escape ~ Zulag 2 Access - Mudokon 1",
+            "Rupture Farms Escape ~ Zulag 2 Access - Mudokon 2",
+            "Rupture Farms Escape ~ Zulag 2 Access - Mudokon 3",
+            "Rupture Farms Escape ~ Zulag 2 Access - Mudokon 4",
+            "Rupture Farms Escape ~ Zulag 2 Access - Mudokon 5",
+            "Rupture Farms Escape ~ Zulag 2 Train Terminal Mudokon",
+            ]
+        )
+    else:
+        rFarmsZ2AccessMuds = get_location_names_with_ids(
+            [
+            "Rupture Farms Escape ~ Zulag 2 Access - Mudokon 1",
+            "Rupture Farms Escape ~ Zulag 2 Access - Mudokon 2",
+            "Rupture Farms Escape ~ Zulag 2 Access - Mudokon 3",
+            "Rupture Farms Escape ~ Zulag 2 Access - Mudokon 4",
+            "Rupture Farms Escape ~ Zulag 2 Access - Mudokon 5",
+            ]
+        )
     
     rFarmsS1Muds = get_location_names_with_ids(
         [
@@ -614,13 +625,14 @@ def create_stockyards_locations(world: NNTWorld) -> None:
         ]
     )
     
-    ffZoneS3Muds = get_location_names_with_ids(
-        [
-        "Free Fire Zone ~ Secret Area 3 - Mudokon 1",
-        "Free Fire Zone ~ Secret Area 3 - Mudokon 2",
-        "Free Fire Zone ~ Secret Area 3 - Mudokon 3",
-        ]
-    )
+    if (world.options.genocide == 0):
+        ffZoneS3Muds = get_location_names_with_ids(
+            [
+            "Free Fire Zone ~ Secret Area 3 - Mudokon 1",
+            "Free Fire Zone ~ Secret Area 3 - Mudokon 2",
+            "Free Fire Zone ~ Secret Area 3 - Mudokon 3",
+            ]
+        )
     
     ffZoneS4Muds = get_location_names_with_ids(
         [
@@ -669,7 +681,7 @@ def create_stockyards_locations(world: NNTWorld) -> None:
     stockyardsSecret.add_locations(stockyardsSecretMuds, NNTLocation)
     ffZoneS1.add_locations(ffZoneS1Muds, NNTLocation)
     ffZoneS2.add_locations(ffZoneS2Muds, NNTLocation)
-    ffZoneS3.add_locations(ffZoneS3Muds, NNTLocation)
+    if (world.options.genocide == 0): ffZoneS3.add_locations(ffZoneS3Muds, NNTLocation)
     ffZoneS4.add_locations(ffZoneS4Muds, NNTLocation)
     ffZoneS5.add_locations(ffZoneS5Muds, NNTLocation)
     ffZoneS6.add_locations(ffZoneS6Muds, NNTLocation)

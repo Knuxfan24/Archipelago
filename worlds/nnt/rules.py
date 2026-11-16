@@ -73,7 +73,7 @@ def set_stockyards_entrance_rules(world: NNTWorld) -> None:
     set_rule(stockyardsS1Requirements, lambda state: state.has("Levers", world.player))
     set_rule(ffZoneS1Requirements, lambda state: state.has("Levers", world.player))
     add_rule(ffZoneS1Requirements, lambda state: state.has("Possession", world.player))
-    set_rule(ffZoneS2Requirements, lambda state: state.has("Possession", world.player)) # TODO: Some of these could be annoying to kill in a Genocide run.
+    set_rule(ffZoneS2Requirements, lambda state: state.has("Possession", world.player))
     # TODO: Secret Area 3's Mudokons might not be killable?
     set_rule(ffZoneRockRequirements, lambda state: state.has("Rocks", world.player))
     set_rule(ffZoneS4Requirements, lambda state: state.has("Possession", world.player))
@@ -240,7 +240,7 @@ def set_zulag3_entrance_rules(world: NNTWorld) -> None:
     add_rule(zulag3Access, lambda state: state.has("Lifts", world.player))
     add_rule(zulag3Access, lambda state: state.has("Levers", world.player))
     set_rule(zulag3Door1, lambda state: state.has("Grenades", world.player))
-    set_rule(zulag3Door1Back, lambda state: state.has("Shrykull", world.player))
+    if (world.options.genocide == 0): set_rule(zulag3Door1Back, lambda state: state.has("Shrykull", world.player))
     set_rule(zulag3Door2, lambda state: state.has("Grenades", world.player))
     set_rule(zulag3Door3Back, lambda state: state.has("Grenades", world.player))
     
