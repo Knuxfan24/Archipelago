@@ -1,4 +1,3 @@
-# TODO: Backport Freedom Planet 2's trap weight system now that we have a few different traps rather than just a couple.
 from collections.abc import Mapping
 from typing import Any
 from worlds.AutoWorld import World
@@ -30,6 +29,7 @@ class NNTWorld(World):
         rules.set_all_rules(self)
 
     def create_items(self) -> None:
+        items.get_traps(self)
         items.create_all_items(self)
 
     def create_item(self, name: str) -> items.NNTItem:

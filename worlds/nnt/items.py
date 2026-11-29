@@ -100,6 +100,8 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "Scott The Woz Trap": ItemClassification.trap,
 }
 
+trap_items = []
+
 class NNTItem(Item):
     game = "New 'n' Tasty"
 
@@ -111,6 +113,25 @@ def get_random_filler_item_name(world: NNTWorld) -> str:
 def create_item_with_correct_classification(world: NNTWorld, name: str) -> NNTItem:
     classification = DEFAULT_ITEM_CLASSIFICATIONS[name]
     return NNTItem(name, classification, ITEM_NAME_TO_ID[name], world.player)
+
+def get_traps(world: NNTWorld) -> None:
+    # Loop through each trap and its weight value in the weights dictionary.
+    for key, value in world.options.trap_weights.items():
+        # Skip this trap entirely if its weight is set to none.
+        if (value == "none"): continue
+        
+        # Check that the weight value is valid and that this trap actually exists.
+        if (value not in world.options.trap_weights.valid_values): raise Exception(f"Got invalid weight \"{value}\" for trap \"{key}\"!\nValid options are \"none\", \"low\", \"medium\" or \"high\".")
+        if (key not in world.item_names): raise Exception(f"Trap weight called for non-existant trap \"{key}\"!")
+        
+        # Determine how many copies of this trap need to be added to the pool.
+        trap_count = 1
+        if (value == "medium"): trap_count = 2
+        if (value == "high"): trap_count = 3
+        
+        # Append the right amount of this trap to the pool.
+        for _ in range(trap_count): trap_items.append(key)
+    
 
 def create_all_items(world: NNTWorld) -> None:
     # Create the item pool.
@@ -194,13 +215,9 @@ def create_all_items(world: NNTWorld) -> None:
     # Add the required Mudokons to the item pool.
     if (world.options.genocide == 0): itempool += [world.create_item("Rescued Mudokon") for _ in range(world.required_muds)]
     else: itempool += [world.create_item("Mudokon Pop") for _ in range(world.required_muds)]
-    
-    # Add filler to the remaning slots, either as more Mudokons or traps.
-    trap_items = ["Shock Trap", "Trip Trap", "Drop Trap", "DVD Screensaver Trap", "Scott The Woz Trap"]
-    if world.options.quiksave_trap: trap_items.append("QuikSave Trap")
-    
+        
     for _ in range(actual_filler):
-        if world.random.randint(0, 99) < world.options.filler_traps:
+        if world.random.randint(0, 99) < world.options.filler_traps and len(trap_items) > 0:
             trapItem = world.random.choice(trap_items)
             
             # Roll a 1 in 10000 chance to swap this trap out for the "lol brawl reference one"

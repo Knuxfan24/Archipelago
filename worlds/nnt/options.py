@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from Options import Choice, PerGameCommonOptions, Range, Toggle, DefaultOnToggle
+from Options import Choice, PerGameCommonOptions, Range, Toggle, DefaultOnToggle, OptionDict
 
 class Goal(Choice):
     """
@@ -62,9 +62,23 @@ class TrapChance(Range):
     range_end = 100
     default = 0
     
-class QuikSaveTrap(Toggle):
-    """Whether or not QuikSave Traps should be included in the trap pool."""
-    display_name = "QuikSave Trap Enabled"
+class TrapWeights(OptionDict):
+    """How likely it is to receive each type of trap. Valid options are:
+    none
+    low
+    medium
+    high
+    """
+    display_name = "Trap Weights"
+    default = {
+        "Shock Trap": "low",
+        "Trip Trap": "low",
+        "QuikSave Trap": "none",
+        "Drop Trap": "low",
+        "DVD Screensaver Trap": "low",
+        "Scott The Woz Trap": "low",
+    }
+    valid_values = ["none", "low", "medium", "high"]
     
 class DeathLink(Toggle):
     """When you die, everyone who enabled DeathLink dies. Of course, the reverse is true too."""
@@ -93,7 +107,7 @@ class NNTOptions(PerGameCommonOptions):
     bell_song_items: BellSongs
     no_nnt_muds: OriginalMudsOnly
     filler_traps: TrapChance
+    trap_weights: TrapWeights
     death_link: DeathLink
     death_link_amnesty: DeathLinkAmnesty
     ring_link: JokeRingLink
-    quiksave_trap: QuikSaveTrap
