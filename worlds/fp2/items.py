@@ -385,6 +385,7 @@ def get_filler_and_traps(world: FP2World) -> None:
             if (value == "none"): continue
             
             # Check that the weight value is valid and that this trap actually exists.
+            # TODO: This is only checking the annoyance valid values. Whoops.
             if (value not in world.options.trap_weight_annoyance.valid_values): raise Exception(f"Got invalid weight \"{value}\" for trap \"{key}\"!\nValid options are \"none\", \"low\", \"medium\" or \"high\".")
             if (key not in world.item_names): raise Exception(f"Trap weight called for non-existant trap \"{key}\"!")
                         
