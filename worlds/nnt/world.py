@@ -1,3 +1,4 @@
+# TODO: Backport Freedom Planet 2's trap weight system now that we have a few different traps rather than just a couple.
 from collections.abc import Mapping
 from typing import Any
 from worlds.AutoWorld import World
