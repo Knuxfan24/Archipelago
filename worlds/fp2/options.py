@@ -251,7 +251,7 @@ class TrapWeightsBraveStones(OptionDict):
         "Idol of Greed": "low",
         "Gravity Boots": "low",
     }
-    valid_values = ["low", "medium", "high"]
+    valid_values = ["none", "low", "medium", "high"]
     
 class TrapWeightsAnnoyance(OptionDict):
     """How likely it is to receive a trap designed primarly to annoy the player. Valid options are:
@@ -269,7 +269,7 @@ class TrapWeightsAnnoyance(OptionDict):
         "Scott The Woz Trap": "low",
         "DVD Screensaver Trap": "low",
     }
-    valid_values = ["low", "medium", "high"]
+    valid_values = ["none", "low", "medium", "high"]
     
 class TrapWeightsGameplay(OptionDict):
     """How likely it is to receive a trap designed to impact gameplay. Valid options are:
@@ -289,7 +289,7 @@ class TrapWeightsGameplay(OptionDict):
         "Mach Speed Trap": "low",
         "Flood Trap": "low"
     }
-    valid_values = ["low", "medium", "high"]
+    valid_values = ["none", "low", "medium", "high"]
     
 class TrapWeightsMiniGame(OptionDict):
     """How likely it is to receive a trap that forces the player to play a life or death mini-game. Valid options are:
@@ -302,7 +302,7 @@ class TrapWeightsMiniGame(OptionDict):
         "Trivia Trap": "low",
         "Wordle Trap": "low"
     }
-    valid_values = ["low", "medium", "high"]
+    valid_values = ["none", "low", "medium", "high"]
 
 class ValidStartingStages(OptionSet):
     """Stages that the generator can choose to be the starting stage if using the Open Chapters option."""
