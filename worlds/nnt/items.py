@@ -45,6 +45,13 @@ ITEM_NAME_TO_ID = {
     "Monsaic Lines": 109, # Only used if Extra Area Clear Checks are on. 
     "Rescued Mudokon": 201, # Progression item for a normal run.
     "Mudokon Pop": 202, # Progression item for a genocide run.
+    "Empty Soulstorm Brew Bottle": 203,
+    "Expired Meech Munchie": 204,
+    "Train Manual": 205,
+    "Rotten Gabbit Egg": 206,
+    "Can of Aqua Bounce": 207,
+    "Half Eaten Scrab Cake": 208,
+    "Unbaked Paramite Pie": 209,
     "Shock Trap": 301,
     "Trip Trap": 302,
     "lol brawl reference": 303,
@@ -91,6 +98,13 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "Monsaic Lines": ItemClassification.progression,
     "Rescued Mudokon": ItemClassification.progression_skip_balancing | ItemClassification.filler,
     "Mudokon Pop": ItemClassification.progression_skip_balancing | ItemClassification.filler,
+    "Empty Soulstorm Brew Bottle": ItemClassification.filler,
+    "Expired Meech Munchie": ItemClassification.filler,
+    "Train Manual": ItemClassification.filler,
+    "Rotten Gabbit Egg": ItemClassification.filler,
+    "Can of Aqua Bounce": ItemClassification.filler,
+    "Half Eaten Scrab Cake": ItemClassification.filler,
+    "Unbaked Paramite Pie": ItemClassification.filler,
     "Shock Trap": ItemClassification.trap,
     "Trip Trap": ItemClassification.trap,
     "lol brawl reference": ItemClassification.trap,
@@ -100,19 +114,33 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "Scott The Woz Trap": ItemClassification.trap,
 }
 
+filler_items = []
 trap_items = []
 
 class NNTItem(Item):
     game = "New 'n' Tasty"
 
-# TODO: Maybe create some junk items solely for this?
 def get_random_filler_item_name(world: NNTWorld) -> str:
-    if (world.options.genocide == 0): return "Rescued Mudokon"
-    else: return "Mudokon Pop"
+    if world.random.randint(0, 99) < 75:
+        if (world.options.genocide == 0): return "Rescued Mudokon"
+        else: return "Mudokon Pop"
+        
+    return world.random.choice(filler_items)
 
 def create_item_with_correct_classification(world: NNTWorld, name: str) -> NNTItem:
     classification = DEFAULT_ITEM_CLASSIFICATIONS[name]
     return NNTItem(name, classification, ITEM_NAME_TO_ID[name], world.player)
+
+def get_filler(world: NNTWorld) -> None:
+    if (world.options.joke_filler == 1):
+        filler_items.append("Empty Soulstorm Brew Bottle")
+        filler_items.append("Expired Meech Munchie")
+        filler_items.append("Train Manual")
+        filler_items.append("Rotten Gabbit Egg")
+        filler_items.append("Can of Aqua Bounce")
+        filler_items.append("Half Eaten Scrab Cake")
+        filler_items.append("Unbaked Paramite Pie")
+        print(len(filler_items))
 
 def get_traps(world: NNTWorld) -> None:
     # Loop through each trap and its weight value in the weights dictionary.
@@ -227,8 +255,8 @@ def create_all_items(world: NNTWorld) -> None:
             
             itempool.append(world.create_item(trapItem))
         else:
-            if (world.options.genocide == 0): itempool.append(NNTItem("Rescued Mudokon", ItemClassification.filler, ITEM_NAME_TO_ID["Rescued Mudokon"], world.player))
-            else: itempool.append(NNTItem("Mudokon Pop", ItemClassification.filler, ITEM_NAME_TO_ID["Mudokon Pop"], world.player))
+            if (world.options.genocide == 0): itempool.append(world.create_item(world.get_filler_item_name()))
+            else: itempool.append(world.create_item(world.get_filler_item_name()))
 
     # Add our pool to the multiworld's.
     world.multiworld.itempool += itempool

@@ -53,9 +53,15 @@ class OriginalMudsOnly(Toggle):
     """
     display_name = "Exclude New 'n' Tasty's New Mudokons"
 
+class JokeFiller(Toggle):
+    """
+    Whether or not some filler Mudokons can be replaced by useless joke items.
+    """
+    display_name = "Joke Filler Items"
+
 class TrapChance(Range):
     """
-    How many filler Mudokons will be replaced with traps. 0 means no additional traps, 100 means all filler Mudokons are traps.
+    How many filler items will be replaced with traps. 0 means no additional traps, 100 means all filler items are traps.
     """
     display_name = "Trap Chance"
     range_start = 0
@@ -106,6 +112,7 @@ class NNTOptions(PerGameCommonOptions):
     extra_area_clears: ExtraAreaClears
     bell_song_items: BellSongs
     no_nnt_muds: OriginalMudsOnly
+    joke_filler: JokeFiller
     filler_traps: TrapChance
     trap_weights: TrapWeights
     death_link: DeathLink

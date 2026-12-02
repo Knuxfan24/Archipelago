@@ -30,6 +30,7 @@ class NNTWorld(World):
 
     def create_items(self) -> None:
         items.get_traps(self)
+        items.get_filler(self)
         items.create_all_items(self)
 
     def create_item(self, name: str) -> items.NNTItem:
