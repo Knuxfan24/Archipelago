@@ -219,6 +219,11 @@ class DamageLink(Toggle):
     """Any damage you take is also sent to other players with DamageLink enabled.
     Of course the reverse is true too."""
     display_name = "DamageLink"
+    
+class KnockbackLink(Toggle):
+    """Any knockback you take is also sent to other players with KnockbackLink enabled.
+    Of course the reverse is true too."""
+    display_name = "KnockbackLink"
 
 class TrapBraveStones(Toggle):
     """Treat negative Brave Stones as traps, allowing the copies specified in Trap Weights (Brave Stones) to be added to the item pool along the always placed ones and auto activating them upon receiving."""
@@ -355,7 +360,7 @@ option_groups = [
     ),
     OptionGroup(
         "Links",
-        [DeathLink, RingLink, TrapLink, DamageLink],
+        [DeathLink, RingLink, TrapLink, DamageLink, KnockbackLink],
     ),
     OptionGroup(
         "Extra Progression Items",
@@ -435,5 +440,6 @@ class FP2Options(PerGameCommonOptions):
     ring_link: RingLink
     trap_link: TrapLink
     damage_link: DamageLink
+    knockback_link: KnockbackLink
     starting_stages: ValidStartingStages
     starting_bosses: ValidStartingBosses
