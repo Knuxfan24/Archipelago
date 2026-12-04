@@ -59,6 +59,7 @@ ITEM_NAME_TO_ID = {
     "Drop Trap": 305,
     "DVD Screensaver Trap": 306,
     "Scott The Woz Trap": 307,
+    "Orthographic Trap": 308,
 }
 
 # Set the item classifications.
@@ -112,6 +113,7 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "Drop Trap": ItemClassification.trap,
     "DVD Screensaver Trap": ItemClassification.trap,
     "Scott The Woz Trap": ItemClassification.trap,
+    "Orthographic Trap": ItemClassification.trap,
 }
 
 filler_items = []

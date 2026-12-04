@@ -79,10 +79,11 @@ class TrapWeights(OptionDict):
     default = {
         "Shock Trap": "low",
         "Trip Trap": "low",
-        "QuikSave Trap": "none",
+        "QuikSave Trap": "none", # Potentially REALLY annoying if it triggers at a bad time, so make it an opt in.
         "Drop Trap": "low",
         "DVD Screensaver Trap": "low",
         "Scott The Woz Trap": "low",
+        "Orthographic Trap": "none", # Potentially a little more nausating than some people might be comfortable with, so make it an opt in.
     }
     valid_values = ["none", "low", "medium", "high"]
     
