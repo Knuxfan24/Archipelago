@@ -47,7 +47,8 @@ class NNTWorld(World):
             "extra_area_clears",
             "death_link",
             "death_link_amnesty",
-            "ring_link"
+            "ring_link",
+            "bell_song_items"
         )
         
         slot_data.update({"required_muds": self.required_muds})

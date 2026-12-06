@@ -142,7 +142,6 @@ def get_filler(world: NNTWorld) -> None:
         filler_items.append("Can of Aqua Bounce")
         filler_items.append("Half Eaten Scrab Cake")
         filler_items.append("Unbaked Paramite Pie")
-        print(len(filler_items))
 
 def get_traps(world: NNTWorld) -> None:
     # Loop through each trap and its weight value in the weights dictionary.
