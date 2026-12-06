@@ -709,13 +709,20 @@ def create_paramonia_locations(world: NNTWorld) -> None:
         ]
     ))
     
+    paramoniaTrial1.add_locations(get_location_names_with_ids(["Paramonian Trial 1"]), NNTLocation)
+    paramoniaTrial2.add_locations(get_location_names_with_ids(["Paramonian Trial 2"]), NNTLocation)
+    paramoniaTrial3.add_locations(get_location_names_with_ids(["Paramonian Trial 3"]), NNTLocation)
+    paramoniaTrial4.add_locations(get_location_names_with_ids(["Paramonian Trial 4"]), NNTLocation)
+    paramoniaTrial5.add_locations(get_location_names_with_ids(["Paramonian Trial 5"]), NNTLocation)
+    paramoniaTrial6.add_locations(get_location_names_with_ids(["Paramonian Trial 6"]), NNTLocation)
+    
     if (world.options.bell_song_items == 1):
-        paramoniaTrial1.add_locations(get_location_names_with_ids(["Paramonian Trial 1"]), NNTLocation); paramoniaTrial1.add_locations(get_location_names_with_ids(["Paramonian Trial 1 Bell Song Stone"]), NNTLocation)
-        paramoniaTrial2.add_locations(get_location_names_with_ids(["Paramonian Trial 2"]), NNTLocation); paramoniaTrial2.add_locations(get_location_names_with_ids(["Paramonian Trial 2 Bell Song Stone"]), NNTLocation)
-        paramoniaTrial3.add_locations(get_location_names_with_ids(["Paramonian Trial 3"]), NNTLocation); paramoniaTrial3.add_locations(get_location_names_with_ids(["Paramonian Trial 3 Bell Song Stone"]), NNTLocation)
-        paramoniaTrial4.add_locations(get_location_names_with_ids(["Paramonian Trial 4"]), NNTLocation); paramoniaTrial4.add_locations(get_location_names_with_ids(["Paramonian Trial 4 Bell Song Stone"]), NNTLocation)
-        paramoniaTrial5.add_locations(get_location_names_with_ids(["Paramonian Trial 5"]), NNTLocation); paramoniaTrial5.add_locations(get_location_names_with_ids(["Paramonian Trial 5 Bell Song Stone"]), NNTLocation)
-        paramoniaTrial6.add_locations(get_location_names_with_ids(["Paramonian Trial 6"]), NNTLocation); paramoniaTrial6.add_locations(get_location_names_with_ids(["Paramonian Trial 6 Bell Song Stone"]), NNTLocation)
+        paramoniaTrial1.add_locations(get_location_names_with_ids(["Paramonian Trial 1 Bell Song Stone"]), NNTLocation)
+        paramoniaTrial2.add_locations(get_location_names_with_ids(["Paramonian Trial 2 Bell Song Stone"]), NNTLocation)
+        paramoniaTrial3.add_locations(get_location_names_with_ids(["Paramonian Trial 3 Bell Song Stone"]), NNTLocation)
+        paramoniaTrial4.add_locations(get_location_names_with_ids(["Paramonian Trial 4 Bell Song Stone"]), NNTLocation)
+        paramoniaTrial5.add_locations(get_location_names_with_ids(["Paramonian Trial 5 Bell Song Stone"]), NNTLocation)
+        paramoniaTrial6.add_locations(get_location_names_with_ids(["Paramonian Trial 6 Bell Song Stone"]), NNTLocation)
     
 def create_scrabania_locations(world: NNTWorld) -> None:
     scrabaniaStartSecret = world.get_region("Scrabanian Temple Entrance (Secret Area)")
@@ -739,15 +746,24 @@ def create_scrabania_locations(world: NNTWorld) -> None:
         ]
     ))
     
+    scrabaniaTrial1.add_locations(get_location_names_with_ids(["Scrabanian Trial 1"]), NNTLocation)
+    scrabaniaTrial2.add_locations(get_location_names_with_ids(["Scrabanian Trial 2"]), NNTLocation)
+    scrabaniaTrial3.add_locations(get_location_names_with_ids(["Scrabanian Trial 3"]), NNTLocation)
+    scrabaniaTrial4.add_locations(get_location_names_with_ids(["Scrabanian Trial 4"]), NNTLocation)
+    scrabaniaTrial5.add_locations(get_location_names_with_ids(["Scrabanian Trial 5"]), NNTLocation)
+    scrabaniaTrial6.add_locations(get_location_names_with_ids(["Scrabanian Trial 6"]), NNTLocation)
+    scrabaniaTrial7.add_locations(get_location_names_with_ids(["Scrabanian Trial 7"]), NNTLocation)
+    scrabaniaTrial8.add_locations(get_location_names_with_ids(["Scrabanian Trial 8"]), NNTLocation)
+    
     if (world.options.bell_song_items == 1):
-        scrabaniaTrial1.add_locations(get_location_names_with_ids(["Scrabanian Trial 1"]), NNTLocation); scrabaniaTrial1.add_locations(get_location_names_with_ids(["Scrabanian Trial 1 Bell Song Stone"]), NNTLocation)
-        scrabaniaTrial2.add_locations(get_location_names_with_ids(["Scrabanian Trial 2"]), NNTLocation); scrabaniaTrial2.add_locations(get_location_names_with_ids(["Scrabanian Trial 2 Bell Song Stone"]), NNTLocation)
-        scrabaniaTrial3.add_locations(get_location_names_with_ids(["Scrabanian Trial 3"]), NNTLocation); scrabaniaTrial3.add_locations(get_location_names_with_ids(["Scrabanian Trial 3 Bell Song Stone"]), NNTLocation)
-        scrabaniaTrial4.add_locations(get_location_names_with_ids(["Scrabanian Trial 4"]), NNTLocation); scrabaniaTrial4.add_locations(get_location_names_with_ids(["Scrabanian Trial 4 Bell Song Stone"]), NNTLocation)
-        scrabaniaTrial5.add_locations(get_location_names_with_ids(["Scrabanian Trial 5"]), NNTLocation); scrabaniaTrial5.add_locations(get_location_names_with_ids(["Scrabanian Trial 5 Bell Song Stone"]), NNTLocation)
-        scrabaniaTrial6.add_locations(get_location_names_with_ids(["Scrabanian Trial 6"]), NNTLocation); scrabaniaTrial6.add_locations(get_location_names_with_ids(["Scrabanian Trial 6 Bell Song Stone"]), NNTLocation)
-        scrabaniaTrial7.add_locations(get_location_names_with_ids(["Scrabanian Trial 7"]), NNTLocation); scrabaniaTrial7.add_locations(get_location_names_with_ids(["Scrabanian Trial 7 Bell Song Stone"]), NNTLocation)
-        scrabaniaTrial8.add_locations(get_location_names_with_ids(["Scrabanian Trial 8"]), NNTLocation); scrabaniaTrial8.add_locations(get_location_names_with_ids(["Scrabanian Trial 8 Bell Song Stone"]), NNTLocation)
+        scrabaniaTrial1.add_locations(get_location_names_with_ids(["Scrabanian Trial 1 Bell Song Stone"]), NNTLocation)
+        scrabaniaTrial2.add_locations(get_location_names_with_ids(["Scrabanian Trial 2 Bell Song Stone"]), NNTLocation)
+        scrabaniaTrial3.add_locations(get_location_names_with_ids(["Scrabanian Trial 3 Bell Song Stone"]), NNTLocation)
+        scrabaniaTrial4.add_locations(get_location_names_with_ids(["Scrabanian Trial 4 Bell Song Stone"]), NNTLocation)
+        scrabaniaTrial5.add_locations(get_location_names_with_ids(["Scrabanian Trial 5 Bell Song Stone"]), NNTLocation)
+        scrabaniaTrial6.add_locations(get_location_names_with_ids(["Scrabanian Trial 6 Bell Song Stone"]), NNTLocation)
+        scrabaniaTrial7.add_locations(get_location_names_with_ids(["Scrabanian Trial 7 Bell Song Stone"]), NNTLocation)
+        scrabaniaTrial8.add_locations(get_location_names_with_ids(["Scrabanian Trial 8 Bell Song Stone"]), NNTLocation)
     
     if (world.options.genocide == 0):
         scrabaniaTrial7Secret.add_locations(get_location_names_with_ids(
