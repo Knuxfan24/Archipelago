@@ -243,7 +243,7 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "Explosive Finale": ItemClassification.trap | ItemClassification.progression,
     "Idol of Greed": ItemClassification.trap | ItemClassification.progression,
     "Bomb Magnet": ItemClassification.trap | ItemClassification.progression,
-    "Ninja Garb": ItemClassification.useful | ItemClassification.progression,
+    "Ninja Garb": ItemClassification.useful,
     "Ice Crown": ItemClassification.useful,
     "Invisibility Cloak": ItemClassification.trap | ItemClassification.progression,
     "Gravity Boots": ItemClassification.trap | ItemClassification.progression,
@@ -430,19 +430,33 @@ def create_all_items(world: FP2World) -> None:
         world.create_item("Water Charm"),
         world.create_item("Fire Charm"),
         world.create_item("Metal Charm"),
-        world.create_item("One Hit KO"),
-        world.create_item("No Stocks"),
-        world.create_item("Expensive Stocks"),
-        world.create_item("Double Damage"),
-        world.create_item("No Revivals"),
-        world.create_item("No Guarding"),
-        world.create_item("No Petals"),
-        world.create_item("Time Limit"),
-        world.create_item("Items To Bombs"),
-        world.create_item("Life Oscillation"),
         world.create_item("Petal Armor"),
         world.create_item("Rainbow Charm"),
     ]
+    
+    # Add the negative Brave Stones, either as progression or just traps depending on the options.
+    if ((world.options.s_rank == 1 and world.options.s_rank_brave_stones == 1) or world.options.rainbow_s_rank == 1):
+        itempool.append(FP2Item("One Hit KO", ItemClassification.progression | ItemClassification.trap, ITEM_NAME_TO_ID["One Hit KO"], world.player))
+        itempool.append(FP2Item("No Stocks", ItemClassification.progression | ItemClassification.trap, ITEM_NAME_TO_ID["No Stocks"], world.player))
+        itempool.append(FP2Item("Expensive Stocks", ItemClassification.progression | ItemClassification.trap, ITEM_NAME_TO_ID["Expensive Stocks"], world.player))
+        itempool.append(FP2Item("Double Damage", ItemClassification.progression | ItemClassification.trap, ITEM_NAME_TO_ID["Double Damage"], world.player))
+        itempool.append(FP2Item("No Revivals", ItemClassification.progression | ItemClassification.trap, ITEM_NAME_TO_ID["No Revivals"], world.player))
+        itempool.append(FP2Item("No Guarding", ItemClassification.progression | ItemClassification.trap, ITEM_NAME_TO_ID["No Guarding"], world.player))
+        itempool.append(FP2Item("No Petals", ItemClassification.progression | ItemClassification.trap, ITEM_NAME_TO_ID["No Petals"], world.player))
+        itempool.append(FP2Item("Time Limit", ItemClassification.progression | ItemClassification.trap, ITEM_NAME_TO_ID["Time Limit"], world.player))
+        itempool.append(FP2Item("Items To Bombs", ItemClassification.progression | ItemClassification.trap, ITEM_NAME_TO_ID["Items To Bombs"], world.player))
+        itempool.append(FP2Item("Life Oscillation", ItemClassification.progression | ItemClassification.trap, ITEM_NAME_TO_ID["Life Oscillation"], world.player))
+    else:
+        itempool.append(FP2Item("One Hit KO", ItemClassification.trap, ITEM_NAME_TO_ID["One Hit KO"], world.player))
+        itempool.append(FP2Item("No Stocks", ItemClassification.trap, ITEM_NAME_TO_ID["No Stocks"], world.player))
+        itempool.append(FP2Item("Expensive Stocks", ItemClassification.trap, ITEM_NAME_TO_ID["Expensive Stocks"], world.player))
+        itempool.append(FP2Item("Double Damage", ItemClassification.trap, ITEM_NAME_TO_ID["Double Damage"], world.player))
+        itempool.append(FP2Item("No Revivals", ItemClassification.trap, ITEM_NAME_TO_ID["No Revivals"], world.player))
+        itempool.append(FP2Item("No Guarding", ItemClassification.trap, ITEM_NAME_TO_ID["No Guarding"], world.player))
+        itempool.append(FP2Item("No Petals", ItemClassification.trap, ITEM_NAME_TO_ID["No Petals"], world.player))
+        itempool.append(FP2Item("Time Limit", ItemClassification.trap, ITEM_NAME_TO_ID["Time Limit"], world.player))
+        itempool.append(FP2Item("Items To Bombs", ItemClassification.trap, ITEM_NAME_TO_ID["Items To Bombs"], world.player))
+        itempool.append(FP2Item("Life Oscillation", ItemClassification.trap, ITEM_NAME_TO_ID["Life Oscillation"], world.player))
     
     # Loop and create the multitude items.
     for _ in range(32): itempool.append(world.create_item("Star Card"))
@@ -456,11 +470,11 @@ def create_all_items(world: FP2World) -> None:
         for _ in range(13): itempool.append(world.create_item("Time Capsule"))
     
     # Add the extra slot items if the option is enabled.
-    if world.options.extra_items:
-        itempool.append(world.create_item("Extra Item Slot")),
-        itempool.append(world.create_item("Extra Item Slot")),
-        itempool.append(world.create_item("Extra Potion Slot")),
-        itempool.append(world.create_item("Extra Potion Slot")),
+    if (world.options.extra_items == 1):
+        itempool.append(world.create_item("Extra Item Slot"))
+        itempool.append(world.create_item("Extra Item Slot"))
+        itempool.append(world.create_item("Extra Potion Slot"))
+        itempool.append(world.create_item("Extra Potion Slot"))
 
     # Add the Chest Tracers if both the Chests and Chest Tracer Items options are enabled.
     if world.options.chests:
@@ -578,16 +592,26 @@ def create_all_items(world: FP2World) -> None:
         itempool.append(world.create_item("Tinker Glove"))
         itempool.append(world.create_item("Pheonix Tonic"))
         itempool.append(world.create_item("Warpstone"))
-        itempool.append(world.create_item("Madstone"))
         itempool.append(world.create_item("Guardian Charm"))
-        itempool.append(world.create_item("Explosive Finale"))
-        itempool.append(world.create_item("Idol of Greed"))
-        itempool.append(world.create_item("Bomb Magnet"))
         itempool.append(world.create_item("Ninja Garb"))
         itempool.append(world.create_item("Ice Crown"))
-        itempool.append(world.create_item("Invisibility Cloak"))
-        itempool.append(world.create_item("Gravity Boots"))
         itempool.append(world.create_item("Magic Compass"))
+        
+        # Add the mod's negative Brave Stones, either as progression or just traps depending on the options.
+        if ((world.options.s_rank == 1 and world.options.s_rank_brave_stones == 1) or world.options.rainbow_s_rank == 1):
+            itempool.append(FP2Item("Madstone", ItemClassification.progression | ItemClassification.trap, ITEM_NAME_TO_ID["Madstone"], world.player))
+            itempool.append(FP2Item("Explosive Finale", ItemClassification.progression | ItemClassification.trap, ITEM_NAME_TO_ID["Explosive Finale"], world.player))
+            itempool.append(FP2Item("Idol of Greed", ItemClassification.progression | ItemClassification.trap, ITEM_NAME_TO_ID["Idol of Greed"], world.player))
+            itempool.append(FP2Item("Bomb Magnet", ItemClassification.progression | ItemClassification.trap, ITEM_NAME_TO_ID["Bomb Magnet"], world.player))
+            itempool.append(FP2Item("Invisibility Cloak", ItemClassification.progression | ItemClassification.trap, ITEM_NAME_TO_ID["Invisibility Cloak"], world.player))
+            itempool.append(FP2Item("Gravity Boots", ItemClassification.progression | ItemClassification.trap, ITEM_NAME_TO_ID["Gravity Boots"], world.player))
+        else:
+            itempool.append(FP2Item("Madstone", ItemClassification.trap, ITEM_NAME_TO_ID["Madstone"], world.player))
+            itempool.append(FP2Item("Explosive Finale", ItemClassification.trap, ITEM_NAME_TO_ID["Explosive Finale"], world.player))
+            itempool.append(FP2Item("Idol of Greed", ItemClassification.trap, ITEM_NAME_TO_ID["Idol of Greed"], world.player))
+            itempool.append(FP2Item("Bomb Magnet", ItemClassification.trap, ITEM_NAME_TO_ID["Bomb Magnet"], world.player))
+            itempool.append(FP2Item("Invisibility Cloak", ItemClassification.trap, ITEM_NAME_TO_ID["Invisibility Cloak"], world.player))
+            itempool.append(FP2Item("Gravity Boots", ItemClassification.trap, ITEM_NAME_TO_ID["Gravity Boots"], world.player))
         
     # If the Lightning Mod Compatibility option is enabled, then add the Step Booster to the pool. 
     if world.options.lightning_mod == 1:
